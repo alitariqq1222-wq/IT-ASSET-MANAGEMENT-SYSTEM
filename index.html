@@ -1,0 +1,97 @@
+import React, { useState } from "react";
+
+export default function ASG_Nav_System() {
+  const [page, setPage] = useState("dashboard");
+
+  return (
+    <div style={{ display: "flex", fontFamily: "Arial" }}>
+      {/* SIDEBAR */}
+      <div style={{ width: 220, background: "#111", color: "white", minHeight: "100vh", padding: 10 }}>
+        <h3>🧠 ASG SYSTEM</h3>
+
+        <button onClick={() => setPage("dashboard")} style={btn}>
+          📊 Dashboard
+        </button>
+
+        <button onClick={() => setPage("network")} style={btn}>
+          🌐 Network Devices
+        </button>
+
+        <button onClick={() => setPage("assets")} style={btn}>
+          💻 IT Assets
+        </button>
+
+        <button onClick={() => setPage("tickets")} style={btn}>
+          🧾 Tickets
+        </button>
+
+        <button onClick={() => setPage("visits")} style={btn}>
+          🛠 Visit Reports
+        </button>
+
+        <button onClick={() => setPage("users")} style={btn}>
+          👤 Users
+        </button>
+      </div>
+
+      {/* MAIN AREA */}
+      <div style={{ flex: 1, padding: 20 }}>
+
+        {page === "dashboard" && (
+          <div>
+            <h1>📊 Dashboard</h1>
+            <p>Welcome to ASG IT System</p>
+          </div>
+        )}
+
+        {page === "network" && (
+          <div>
+            <h1>🌐 Network Devices</h1>
+            <p>Manage routers, switches, CCTV, IP devices</p>
+          </div>
+        )}
+
+        {page === "assets" && (
+          <div>
+            <h1>💻 IT Assets</h1>
+            <p>Laptops, printers, hardware tracking system</p>
+          </div>
+        )}
+
+        {page === "tickets" && (
+          <div>
+            <h1>🧾 Ticket System</h1>
+            <p>User issues and complaints management</p>
+          </div>
+        )}
+
+        {page === "visits" && (
+          <div>
+            <h1>🛠 Visit Reports</h1>
+            <p>On-site visit reports with before/after work</p>
+          </div>
+        )}
+
+        {page === "users" && (
+          <div>
+            <h1>👤 Users</h1>
+            <p>Admin and technician management</p>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}
+
+const btn = {
+  display: "block",
+  width: "100%",
+  margin: "8px 0",
+  padding: "10px",
+  background: "#222",
+  color: "white",
+  border: "none",
+  cursor: "pointer",
+  textAlign: "left"
+};
